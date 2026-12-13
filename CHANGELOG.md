@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Rebranded as MyTraceLight (based on upstream 4.31.0)
+
 ## 4.31.0
 
 The Sentry SDK team is happy to announce the immediate availability of Sentry Laravel SDK v4.31.0.
