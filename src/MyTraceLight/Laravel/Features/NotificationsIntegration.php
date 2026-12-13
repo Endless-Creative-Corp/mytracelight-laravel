@@ -1,0 +1,100 @@
+<?php
+
+namespace MyTraceLight\Laravel\Features;
+
+use Illuminate\Contracts\Events\Dispatcher;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Notifications\Events\NotificationSending;
+use Illuminate\Notifications\Events\NotificationSent;
+use MyTraceLight\Breadcrumb;
+use MyTraceLight\Laravel\Features\Concerns\TracksPushedScopesAndSpans;
+use MyTraceLight\Laravel\Integration;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Tracing\SpanContext;
+use MyTraceLight\Tracing\SpanStatus;
+
+class NotificationsIntegration extends Feature
+{
+    use TracksPushedScopesAndSpans;
+
+    private const FEATURE_KEY = 'notifications';
+
+    public function isApplicable(): bool
+    {
+        return $this->isTracingFeatureEnabled(self::FEATURE_KEY)
+            || $this->isBreadcrumbFeatureEnabled(self::FEATURE_KEY);
+    }
+
+    public function onBoot(Dispatcher $events): void
+    {
+        if ($this->isTracingFeatureEnabled(self::FEATURE_KEY)) {
+            $events->listen(NotificationSending::class, [$this, 'handleNotificationSending']);
+        }
+
+        $events->listen(NotificationSent::class, [$this, 'handleNotificationSent']);
+    }
+
+    public function handleNotificationSending(NotificationSending $event): void
+    {
+        $parentSpan = MyTraceLightSdk::getCurrentHub()->getSpan();
+
+        // If there is no sampled span there is no need to handle the event
+        if ($parentSpan === null || !$parentSpan->getSampled()) {
+            return;
+        }
+
+        $context = SpanContext::make()
+            ->setOp('notification.send')
+            ->setData([
+                'id' => $event->notification->id,
+                'channel' => $event->channel,
+                'notifiable' => $this->formatNotifiable($event->notifiable),
+                'notification' => get_class($event->notification),
+            ])
+            ->setOrigin('auto.laravel.notifications')
+            ->setDescription($event->channel);
+
+        $this->pushSpan($parentSpan->startChild($context));
+    }
+
+    public function handleNotificationSent(NotificationSent $event): void
+    {
+        $this->maybeFinishSpan(SpanStatus::ok());
+
+        if ($this->isBreadcrumbFeatureEnabled(self::FEATURE_KEY)) {
+            Integration::addBreadcrumb(new Breadcrumb(
+                Breadcrumb::LEVEL_INFO,
+                Breadcrumb::TYPE_DEFAULT,
+                'notification.sent',
+                'Sent notification',
+                [
+                    'channel' => $event->channel,
+                    'notifiable' => $this->formatNotifiable($event->notifiable),
+                    'notification' => get_class($event->notification),
+                ]
+            ));
+        }
+    }
+
+    /**
+     * @param mixed $notifiable
+     */
+    private function formatNotifiable($notifiable): string
+    {
+        if (is_string($notifiable) || is_numeric($notifiable)) {
+            return (string)$notifiable;
+        }
+
+        if (is_object($notifiable)) {
+            $result = get_class($notifiable);
+
+            if ($notifiable instanceof Model) {
+                $result .= "({$notifiable->getKey()})";
+            }
+
+            return $result;
+        }
+
+        return 'unknown';
+    }
+}

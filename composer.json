@@ -1,9 +1,9 @@
 {
-    "name": "sentry/sentry-laravel",
+    "name": "mytracelight/mytracelight-laravel",
     "type": "library",
-    "description": "Laravel SDK for Sentry (https://sentry.io)",
+    "description": "Laravel SDK for MyTraceLight (https://mytracelight.my.id)",
     "keywords": [
-        "sentry",
+        "mytracelight",
         "laravel",
         "log",
         "logging",
@@ -14,24 +14,31 @@
         "profiling",
         "tracing"
     ],
-    "homepage": "https://sentry.io",
+    "homepage": "https://mytracelight.my.id",
     "license": "MIT",
     "authors": [
         {
-            "name": "Sentry",
-            "email": "accounts@sentry.io"
+            "name": "MyTraceLight",
+            "email": "support@mytracelight.my.id"
+        }
+    ],
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/enrichoalkalas01/mytracelight-php.git",
+            "no-api": true
         }
     ],
     "require": {
         "php": "^7.2 | ^8.0",
         "illuminate/support": "^6.0 | ^7.0 | ^8.0 | ^9.0 | ^10.0 | ^11.0 | ^12.0 | ^13.0",
-        "sentry/sentry": "^4.38.0",
+        "mytracelight/mytracelight": "^4.38.0",
         "symfony/psr-http-message-bridge": "^1.0 | ^2.0 | ^6.0 | ^7.0 | ^8.0",
         "nyholm/psr7": "^1.0"
     },
     "autoload": {
         "psr-0": {
-            "Sentry\\Laravel\\": "src/"
+            "MyTraceLight\\Laravel\\": "src/"
         }
     },
     "require-dev": {
@@ -50,7 +57,7 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Sentry\\Laravel\\Tests\\": "test/Sentry/"
+            "MyTraceLight\\Laravel\\Tests\\": "test/MyTraceLight/"
         }
     },
     "scripts": {
@@ -67,12 +74,15 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Sentry\\Laravel\\ServiceProvider",
-                "Sentry\\Laravel\\Tracing\\ServiceProvider"
+                "MyTraceLight\\Laravel\\ServiceProvider",
+                "MyTraceLight\\Laravel\\Tracing\\ServiceProvider"
             ],
             "aliases": {
-                "Sentry": "Sentry\\Laravel\\Facade"
+                "MyTraceLight": "MyTraceLight\\Laravel\\Facade"
             }
+        },
+        "branch-alias": {
+            "dev-main": "4.31.x-dev"
         }
     },
     "config": {

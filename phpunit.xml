@@ -8,9 +8,9 @@
          beStrictAboutOutputDuringTests="true"
 >
     <testsuites>
-        <testsuite name="Sentry Laravel Test Suite">
-            <directory>./test/Sentry/</directory>
-            <exclude>./test/Sentry/Features/AiIntegrationTest.php</exclude>
+        <testsuite name="MyTraceLight Laravel Test Suite">
+            <directory>./test/MyTraceLight/</directory>
+            <exclude>./test/MyTraceLight/Features/AiIntegrationTest.php</exclude>
         </testsuite>
     </testsuites>
 </phpunit>
