@@ -372,7 +372,7 @@ class CacheIntegration extends Feature
             // A session key is highly unusal to be available when running in the console
             // So we skip trying to get the session key in that case to prevent booting up the session store unnecessarily
             // Doing this anyway can result in unnecessary database connections for example
-            // See: https://github.com/enrichoalkalas01/mytracelight-laravel/issues/1057
+            // See: https://github.com/getsentry/sentry-laravel/issues/1057
             if (!self::$detectSessionKeyOnConsole && $container instanceof Application && $container->runningInConsole()) {
                 return null;
             }
