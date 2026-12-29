@@ -1,7 +1,7 @@
 # MyTraceLight SDK for Laravel
 
 Laravel integration for [MyTraceLight](https://mytracelight.my.id), built on top of the
-[MyTraceLight PHP SDK](https://github.com/enrichoalkalas01/mytracelight-php).
+[MyTraceLight PHP SDK](https://github.com/Endless-Creative-Corp/mytracelight-php).
 
 ## Getting Started
 
@@ -16,8 +16,8 @@ application's `composer.json` first:
 
 ```json
 "repositories": [
-    {"type": "vcs", "url": "https://github.com/enrichoalkalas01/mytracelight-php.git"},
-    {"type": "vcs", "url": "https://github.com/enrichoalkalas01/mytracelight-laravel.git"}
+    {"type": "vcs", "url": "https://github.com/Endless-Creative-Corp/mytracelight-php.git"},
+    {"type": "vcs", "url": "https://github.com/Endless-Creative-Corp/mytracelight-laravel.git"}
 ]
 ```
 
@@ -82,7 +82,7 @@ To learn more about how to use the SDK [refer to our docs](https://docs.mytracel
 ## Resources
 
 - [Documentation](https://docs.mytracelight.my.id)
-- [Issues](https://github.com/enrichoalkalas01/mytracelight-laravel/issues)
+- [Issues](https://github.com/Endless-Creative-Corp/mytracelight-laravel/issues)
 
 ## License
 
