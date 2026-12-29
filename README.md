@@ -22,7 +22,7 @@ application's `composer.json` first:
 ```
 
 ```bash
-composer require mytracelight/mytracelight-laravel:4.31.x-dev mytracelight/mytracelight:4.40.x-dev
+composer require mytracelight/mytracelight-laravel:^1.0
 ```
 
 Enable capturing unhandled exception to report to MyTraceLight by making the following change to your `bootstrap/app.php`:
