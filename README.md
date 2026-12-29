@@ -49,7 +49,7 @@ return Application::configure(basePath: dirname(__DIR__))
     })->create();
 ```
 
-> Alternatively, you can configure MyTraceLight as a [Laravel Log Channel](https://docs.mytracelight.my.id/platforms/php/guides/laravel/usage/#log-channels), allowing you to capture `info` and `debug` logs as well.
+> Alternatively, you can configure MyTraceLight as a Laravel Log Channel, allowing you to capture `info` and `debug` logs as well.
 
 ### Configure
 
@@ -77,13 +77,13 @@ try {
 }
 ```
 
-To learn more about how to use the SDK [refer to our docs](https://docs.mytracelight.my.id/platforms/php/guides/laravel/).
+To learn more about how to use the SDK [refer to our docs](https://app.mytracelight.my.id/docs).
 
 ## Resources
 
-- [Documentation](https://docs.mytracelight.my.id)
+- [Documentation](https://app.mytracelight.my.id/docs)
 - [Issues](https://github.com/Endless-Creative-Corp/mytracelight-laravel/issues)
 
 ## License
 
-Licensed under the MIT license, see [`LICENSE`](LICENSE).
+Licensed under the MIT License. See LICENSE for copyright notices.

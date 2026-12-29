@@ -279,8 +279,6 @@ class MyTraceLightHandler extends AbstractProcessingHandler
     /**
      * Add a breadcrumb.
      *
-     * @link https://docs.mytracelight.my.id/learn/breadcrumbs/
-     *
      * @param \MyTraceLight\Breadcrumb $crumb
      *
      * @return \MyTraceLight\Laravel\MyTraceLightHandler

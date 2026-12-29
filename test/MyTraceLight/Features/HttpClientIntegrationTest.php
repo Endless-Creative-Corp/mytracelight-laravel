@@ -149,13 +149,13 @@ class HttpClientIntegrationTest extends TestCase
         $client->get('https://example.com');
 
         Http::assertSent(function (Request $request) {
-            return $request->hasHeader('baggage') && $request->hasHeader('sentry-trace');
+            return $request->hasHeader('baggage') && $request->hasHeader('mytracelight-trace');
         });
 
         $client->get('https://no-headers.example.com');
 
         Http::assertSent(function (Request $request) {
-            return !$request->hasHeader('baggage') && !$request->hasHeader('sentry-trace');
+            return !$request->hasHeader('baggage') && !$request->hasHeader('mytracelight-trace');
         });
     }
 

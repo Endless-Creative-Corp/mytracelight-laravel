@@ -200,13 +200,13 @@ class Integration implements IntegrationInterface
     }
 
     /**
-     * Retrieve the `sentry-trace` meta tag with tracing information to link this request to front-end requests.
+     * Retrieve the `mytracelight-trace` meta tag with tracing information to link this request to front-end requests.
      *
      * @return string
      */
     public static function mytracelightTracingMeta(): string
     {
-        return sprintf('<meta name="sentry-trace" content="%s"/>', self::escapeMetaTagContent(getTraceparent()));
+        return sprintf('<meta name="mytracelight-trace" content="%s"/>', self::escapeMetaTagContent(getTraceparent()));
     }
 
     /**

@@ -32,7 +32,7 @@ class IntegrationMetaTagTest extends TestCase
 
         $metaTag = Integration::mytracelightTracingMeta();
         $expected = sprintf(
-            '<meta name="sentry-trace" content="%s"/>',
+            '<meta name="mytracelight-trace" content="%s"/>',
             htmlspecialchars($dangerousTraceparent, ENT_QUOTES, 'UTF-8')
         );
 
@@ -66,7 +66,7 @@ class IntegrationMetaTagTest extends TestCase
     {
         $meta = Integration::mytracelightTracingMeta();
         
-        $this->assertStringStartsWith('<meta name="sentry-trace" content="', $meta);
+        $this->assertStringStartsWith('<meta name="mytracelight-trace" content="', $meta);
         $this->assertStringEndsWith('"/>', $meta);
     }
 

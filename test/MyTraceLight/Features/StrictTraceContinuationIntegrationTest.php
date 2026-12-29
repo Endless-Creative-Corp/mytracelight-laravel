@@ -38,7 +38,7 @@ class StrictTraceContinuationIntegrationTest extends TestCase
         $this->registerRoutes();
 
         $server = [
-            'HTTP_SENTRY_TRACE' => self::INCOMING_MYTRACELIGHT_TRACE_HEADER,
+            'HTTP_MYTRACELIGHT_TRACE' => self::INCOMING_MYTRACELIGHT_TRACE_HEADER,
         ];
 
         if ($baggage !== '') {
@@ -75,8 +75,8 @@ class StrictTraceContinuationIntegrationTest extends TestCase
         $this->registerRoutes();
 
         $response = $this->call('GET', '/mytracelight/strict-trace-continuation', [], [], [], [
-            'HTTP_SENTRY_TRACE' => self::INCOMING_MYTRACELIGHT_TRACE_HEADER,
-            'HTTP_BAGGAGE' => 'sentry-org_id=2',
+            'HTTP_MYTRACELIGHT_TRACE' => self::INCOMING_MYTRACELIGHT_TRACE_HEADER,
+            'HTTP_BAGGAGE' => 'mytracelight-org_id=2',
         ]);
 
         $this->assertSame(200, $response->getStatusCode());
@@ -99,7 +99,7 @@ class StrictTraceContinuationIntegrationTest extends TestCase
         $this->registerRoutes();
 
         $response = $this->call('GET', '/mytracelight/strict-trace-continuation', [], [], [], [
-            'HTTP_SENTRY_TRACE' => self::INCOMING_MYTRACELIGHT_TRACE_HEADER,
+            'HTTP_MYTRACELIGHT_TRACE' => self::INCOMING_MYTRACELIGHT_TRACE_HEADER,
         ]);
 
         $this->assertSame(200, $response->getStatusCode());
@@ -113,15 +113,15 @@ class StrictTraceContinuationIntegrationTest extends TestCase
 
     public static function strictTraceContinuationDataProvider(): \Generator
     {
-        yield [1, false, 'sentry-org_id=1', true];
+        yield [1, false, 'mytracelight-org_id=1', true];
         yield [1, false, '', true];
-        yield [null, false, 'sentry-org_id=1', true];
+        yield [null, false, 'mytracelight-org_id=1', true];
         yield [null, false, '', true];
-        yield [2, false, 'sentry-org_id=1', false];
-        yield [1, true, 'sentry-org_id=1', true];
+        yield [2, false, 'mytracelight-org_id=1', false];
+        yield [1, true, 'mytracelight-org_id=1', true];
         yield [1, true, '', false];
-        yield [null, true, 'sentry-org_id=1', false];
+        yield [null, true, 'mytracelight-org_id=1', false];
         yield [null, true, '', true];
-        yield [2, true, 'sentry-org_id=1', false];
+        yield [2, true, 'mytracelight-org_id=1', false];
     }
 }

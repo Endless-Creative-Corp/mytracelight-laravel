@@ -46,7 +46,7 @@ COMMAND;
         }
 
         $sendDefaultPii = $this->confirm(
-            "Do you want to include information such as request headers, IP address and the authenticated user to events collected by the SDK?\n You can read more about this on https://docs.mytracelight.my.id/platforms/php/guides/laravel/data-management/data-collected/",
+            "Do you want to include information such as request headers, IP address and the authenticated user to events collected by the SDK?\n You can read more about this on https://app.mytracelight.my.id/docs",
             $this->option('with-send-default-pii') === true
         );
 

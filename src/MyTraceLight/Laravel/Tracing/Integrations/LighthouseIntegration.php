@@ -91,7 +91,7 @@ class LighthouseIntegration implements IntegrationInterface
             return;
         }
 
-        // https://develop.sentry.dev/sdk/features/#graphql-client-integrations
+        // Mark the request as a GraphQL request
         $requestData['api_target'] = 'graphql';
 
         $event->setRequest($requestData);

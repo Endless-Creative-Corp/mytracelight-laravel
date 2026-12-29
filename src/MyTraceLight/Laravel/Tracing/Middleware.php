@@ -163,7 +163,7 @@ class Middleware
         );
 
         $context = continueTrace(
-            $request->header('sentry-trace', ''),
+            $request->header('mytracelight-trace', ''),
             $request->header('baggage', '')
         );
 

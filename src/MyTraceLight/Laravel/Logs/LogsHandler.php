@@ -112,7 +112,7 @@ class LogsHandler extends AbstractProcessingHandler
             ),
             $record['message'],
             [],
-            array_merge($context, $record['extra'], ['sentry.origin' => 'auto.logger.monolog'])
+            array_merge($context, $record['extra'], ['mytracelight.origin' => 'auto.logger.monolog'])
         );
     }
 

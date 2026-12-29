@@ -40,7 +40,7 @@ trait FilesystemDecorator
      */
     protected function withMyTraceLight(string $method, array $args, ?string $description, array $data)
     {
-        $op = "file.{$method}"; // See https://develop.sentry.dev/sdk/performance/span-operations/#web-server
+        $op = "file.{$method}";
         $data = array_merge($data, $this->defaultData);
 
         if ($this->recordBreadcrumbs) {

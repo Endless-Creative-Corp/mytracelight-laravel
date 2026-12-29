@@ -76,7 +76,7 @@ class HttpClientIntegration extends Feature
         if ($this->shouldAttachTracingHeaders($request)) {
             return $request
                 ->withHeader('baggage', getBaggage())
-                ->withHeader('sentry-trace', getTraceparent());
+                ->withHeader('mytracelight-trace', getTraceparent());
         }
 
         return $request;
@@ -102,7 +102,6 @@ class HttpClientIntegration extends Feature
                     ->setOp('http.client')
                     ->setData(array_merge([
                         'url' => $partialUri,
-                        // See: https://develop.sentry.dev/sdk/performance/span-data-conventions/#http
                         'http.fragment' => $fullUri->getFragment(),
                         'http.request.method' => $event->request->method(),
                         'http.request.body.size' => $request->getBody()->getSize(),
@@ -122,7 +121,6 @@ class HttpClientIntegration extends Feature
             $response = $event->response->toPsrResponse();
 
             $span->setData(array_merge($span->getData(), [
-                // See: https://develop.sentry.dev/sdk/performance/span-data-conventions/#http
                 'http.response.status_code' => $event->response->status(),
                 'http.response.body.size' => $response->getBody()->getSize(),
             ], HttpSpanDataCollector::collectPsr7Response($policy, HttpMessageType::incomingResponse(), $response)));
@@ -165,7 +163,6 @@ class HttpClientIntegration extends Feature
             null,
             array_merge([
                 'url' => $this->getPartialUri($fullUri),
-                // See: https://develop.sentry.dev/sdk/performance/span-data-conventions/#http
                 'http.fragment' => $fullUri->getFragment(),
                 'http.request.method' => $event->request->method(),
                 'http.response.status_code' => $event->response->status(),
@@ -186,7 +183,6 @@ class HttpClientIntegration extends Feature
             null,
             array_merge([
                 'url' => $this->getPartialUri($fullUri),
-                // See: https://develop.sentry.dev/sdk/performance/span-data-conventions/#http
                 'http.fragment' => $fullUri->getFragment(),
                 'http.request.method' => $event->request->method(),
                 'http.request.body.size' => $event->request->toPsrRequest()->getBody()->getSize(),

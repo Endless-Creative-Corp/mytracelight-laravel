@@ -3,17 +3,17 @@
 /**
  * MyTraceLight Laravel SDK configuration file.
  *
- * @see https://docs.mytracelight.my.id/platforms/php/guides/laravel/configuration/options/
+ * @see https://app.mytracelight.my.id/docs
  */
 return [
 
-    // @see https://docs.mytracelight.my.id/concepts/key-terms/dsn-explainer/
+    // The DSN of your MyTraceLight project, it tells the SDK where to send events
     'dsn' => env('MYTRACELIGHT_LARAVEL_DSN', env('MYTRACELIGHT_DSN')),
 
-    // @see https://spotlightjs.com/
+    // Send events to a local Spotlight sidecar as well, `true` or the URL of the sidecar
     // 'spotlight' => env('MYTRACELIGHT_SPOTLIGHT', false),
 
-    // @see: https://docs.mytracelight.my.id/platforms/php/guides/laravel/configuration/options/#logger
+    // The logger used by the SDK itself to write debug messages
     // 'logger' => MyTraceLight\Logger\DebugFileLogger::class, // By default this will log to `storage_path('logs/mytracelight.log')`
 
     // The release version of your application
@@ -26,40 +26,40 @@ return [
     // Override the organization ID used for trace continuation checks.
     'org_id' => env('MYTRACELIGHT_ORG_ID') === null ? null : (int) env('MYTRACELIGHT_ORG_ID'),
 
-    // @see: https://docs.mytracelight.my.id/platforms/php/guides/laravel/configuration/options/#sample_rate
+    // The percentage of error events that is sent, between `0.0` and `1.0`
     'sample_rate' => env('MYTRACELIGHT_SAMPLE_RATE') === null ? 1.0 : (float) env('MYTRACELIGHT_SAMPLE_RATE'),
 
-    // @see: https://docs.mytracelight.my.id/platforms/php/guides/laravel/configuration/options/#traces_sample_rate
+    // The percentage of transactions that is sent, between `0.0` and `1.0` (`null` disables tracing)
     'traces_sample_rate' => env('MYTRACELIGHT_TRACES_SAMPLE_RATE') === null ? null : (float) env('MYTRACELIGHT_TRACES_SAMPLE_RATE'),
 
-    // @see: https://docs.mytracelight.my.id/platforms/php/guides/laravel/configuration/options/#profiles_sample_rate
+    // The percentage of sampled transactions that is profiled, between `0.0` and `1.0`
     'profiles_sample_rate' => env('MYTRACELIGHT_PROFILES_SAMPLE_RATE') === null ? null : (float) env('MYTRACELIGHT_PROFILES_SAMPLE_RATE'),
 
     // Only continue incoming traces when the organization IDs are compatible with this SDK instance.
     'strict_trace_continuation' => env('MYTRACELIGHT_STRICT_TRACE_CONTINUATION', false),
 
-    // @see: https://docs.mytracelight.my.id/platforms/php/guides/laravel/configuration/options/#enable_logs
+    // Send structured logs to MyTraceLight
     'enable_logs' => env('MYTRACELIGHT_ENABLE_LOGS', false),
 
-    // @see: https://docs.mytracelight.my.id/platforms/php/guides/laravel/configuration/options/#enable_metrics
+    // Send metrics to MyTraceLight
     'enable_metrics' => env('MYTRACELIGHT_ENABLE_METRICS', true),
 
-    // @see: https://docs.mytracelight.my.id/platforms/php/guides/laravel/configuration/options/#log_flush_threshold
+    // The number of buffered logs after which they are sent, `null` sends them at the end of the request or command
     'log_flush_threshold' => env('MYTRACELIGHT_LOG_FLUSH_THRESHOLD') === null ? null : (int) env('MYTRACELIGHT_LOG_FLUSH_THRESHOLD'),
 
     // The minimum log level that will be sent to MyTraceLight as logs using the `mytracelight_logs` logging channel
     'logs_channel_level' => env('MYTRACELIGHT_LOG_LEVEL', env('MYTRACELIGHT_LOGS_LEVEL', env('LOG_LEVEL', 'debug'))),
 
-    // @see: https://docs.mytracelight.my.id/platforms/php/guides/laravel/configuration/options/#send_default_pii
+    // Send information such as request headers, IP addresses and the authenticated user along with events
     'send_default_pii' => env('MYTRACELIGHT_SEND_DEFAULT_PII', false),
 
     // Configures which data is collected automatically, `null` keeps collecting data based on `send_default_pii`
     'data_collection' => null,
 
-    // @see: https://docs.mytracelight.my.id/platforms/php/guides/laravel/configuration/options/#ignore_exceptions
+    // Exception classes that are not reported
     // 'ignore_exceptions' => [],
 
-    // @see: https://docs.mytracelight.my.id/platforms/php/guides/laravel/configuration/options/#ignore_transactions
+    // Names of transactions that are not sent
     'ignore_transactions' => [
         // Ignore Laravel's default health URL
         '/up',
