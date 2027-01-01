@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Runtime protection: add `MyTraceLight\Laravel\Http\RaspMiddleware` to detect attacks in requests, and set `MYTRACELIGHT_RASP_MODE=block` to reject them. Requires version 1.1 of the PHP SDK.
+
 ## 1.0.0
 
 First MyTraceLight release.

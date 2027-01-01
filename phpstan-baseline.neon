@@ -1513,6 +1513,18 @@ parameters:
 			path: src/MyTraceLight/Laravel/Http/LaravelRequestFetcher.php
 
 		-
+			message: '#^Call to function is_array\(\) with Illuminate\\Routing\\Route\|null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: src/MyTraceLight/Laravel/Http/RaspMiddleware.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Symfony\\Component\\HttpFoundation\\File\\UploadedFile and ''getClientOriginalPa…'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/MyTraceLight/Laravel/Http/RaspMiddleware.php
+
+		-
 			message: '#^Parameter \#1 \$pattern of static method Illuminate\\Support\\Str\:\:is\(\) expects iterable\<string\>\|string, array\<int, mixed\> given\.$#'
 			identifier: argument.type
 			count: 1

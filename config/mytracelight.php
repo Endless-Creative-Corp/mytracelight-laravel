@@ -185,4 +185,27 @@ return [
         'default_integrations' => env('MYTRACELIGHT_TRACE_DEFAULT_INTEGRATIONS_ENABLED', true),
     ],
 
+    // Runtime protection, active when `MyTraceLight\Laravel\Http\RaspMiddleware` is added to your middleware
+    // See `MyTraceLight\Rasp\Config` for all the options
+    'rasp' => [
+        // `monitor` reports attacks, `block` also rejects them, `off` turns the protection off
+        // The mode is `monitor` until `MYTRACELIGHT_RASP_MODE` is set
+        'mode' => env('MYTRACELIGHT_RASP_MODE', 'monitor'),
+
+        // Set the mode of single categories, for example: ['sqli' => 'block']
+        'categories' => [],
+
+        // Paths and credentials no legitimate client uses, any request with one of them is an attack
+        'decoys' => [
+            'paths' => [],
+            'values' => [],
+        ],
+
+        // Use the runtime protection settings of this project in MyTraceLight, both slugs are required
+        'remote' => [
+            'org' => env('MYTRACELIGHT_RASP_ORG'),
+            'project' => env('MYTRACELIGHT_RASP_PROJECT'),
+        ],
+    ],
+
 ];

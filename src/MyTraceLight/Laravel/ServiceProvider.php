@@ -5,6 +5,7 @@ namespace MyTraceLight\Laravel;
 use MyTraceLight\Logs\Logs;
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Contracts\Container\BindingResolutionException;
+use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Contracts\Http\Kernel as HttpKernelInterface;
 use Illuminate\Foundation\Application as Laravel;
@@ -30,6 +31,8 @@ use MyTraceLight\Laravel\Tracing\BacktraceHelper;
 use MyTraceLight\Laravel\Tracing\ServiceProvider as TracingServiceProvider;
 use MyTraceLight\Logger\DebugFileLogger;
 use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Rasp\Rasp;
+use MyTraceLight\Rasp\RaspBlockedException;
 use MyTraceLight\Serializer\RepresentationSerializer;
 use MyTraceLight\State\Hub;
 use MyTraceLight\State\HubInterface;
@@ -47,6 +50,7 @@ class ServiceProvider extends BaseServiceProvider
         'tracing',
         'breadcrumbs',
         'crons',
+        'rasp',
         // We resolve the integrations through the container later, so we initially do not pass it to the SDK yet
         'integrations',
         // We have this setting to allow us to capture the .env LOG_LEVEL for the mytracelight_logs channel
@@ -93,6 +97,8 @@ class ServiceProvider extends BaseServiceProvider
         $this->app->make(HubInterface::class);
 
         $this->bootFeatures();
+
+        $this->bootRuntimeProtection();
 
         // Only register if a DSN is set or Spotlight is enabled
         // No events can be sent without a DSN set or Spotlight enabled
@@ -147,6 +153,46 @@ class ServiceProvider extends BaseServiceProvider
         $this->registerFeatures();
 
         $this->registerLogChannels();
+    }
+
+    /**
+     * Configure the runtime protection used by the RaspMiddleware and the sink checks.
+     */
+    protected function bootRuntimeProtection(): void
+    {
+        // Versions of the PHP SDK before 1.1 do not have runtime protection
+        if (!class_exists(Rasp::class)) {
+            return;
+        }
+
+        $raspConfig = $this->getUserConfig()['rasp'] ?? null;
+
+        try {
+            Rasp::init(\is_array($raspConfig) ? $raspConfig : []);
+        } catch (Throwable $e) {
+            // A mistake in the configuration must not take the application down, but it should not go unnoticed either
+            Rasp::init();
+
+            report($e);
+        }
+
+        // Blocked calls are reported as detections already
+        $ignoreBlockedCalls = static function ($handler): void {
+            try {
+                // This method is not available in older Laravel versions and Lumen
+                if (is_object($handler) && is_callable([$handler, 'ignore'])) {
+                    $handler->ignore(RaspBlockedException::class);
+                }
+            } catch (Throwable $e) {
+                // Custom exception handlers might not support this
+            }
+        };
+
+        $this->app->afterResolving(ExceptionHandler::class, $ignoreBlockedCalls);
+
+        if ($this->app->resolved(ExceptionHandler::class)) {
+            $ignoreBlockedCalls($this->app->make(ExceptionHandler::class));
+        }
     }
 
     /**
